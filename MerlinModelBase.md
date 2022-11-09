@@ -1,6 +1,6 @@
 # MerlinModelBase
 
-This class implements the auto populating logic for the model.
+This class implements the IMerlinObject interface and uses reflection to attempt to populate it's parent class with database data.
 
 It attempts to find the corresponding database column and cast it to the type of the field.
 
