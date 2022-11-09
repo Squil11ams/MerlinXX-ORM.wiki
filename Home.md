@@ -2,7 +2,7 @@
 
 ## Setting up Model
 
-You have to options
+You have two options to setup your object model.
 
 ### 1st Extend the `MerlinModelBase` class to enable auto population of fields.
 
