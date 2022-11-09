@@ -4,7 +4,7 @@
 
 You have two options to setup your object model.
 
-### 1st Extend the `MerlinModelBase` class to enable auto population of fields.
+### 1st Extend the MerlinModelBase class to enable auto population of fields.
 
 `class MyData : MerlinModelBase
 {
@@ -17,7 +17,8 @@ If the fields have the same name as the corresponding database column then thats
 
 See the MerlinModelBase page for more options including the available attributes.
 
-### 2nd option would be to implement the `IMerlinModel` interface 
+### 2nd option would be to implement the IMerlinModel interface 
+
 `class MyData : IMerlinObject
 {
     public int record_id { get; set; }
