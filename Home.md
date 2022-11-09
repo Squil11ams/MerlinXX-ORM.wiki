@@ -12,7 +12,7 @@ https://github.com/Squil11ams/MerlinXX-ORM/wiki
 
 There are two steps required to use this ORM.
 
-Step 1 - Model 
+Step 1 - Model See [MerlinModelBase](https://github.com/Squil11ams/MerlinXX-ORM/wiki/MerlinModelBase) for more details on how the model system works.
 
 In your model setup your fields to match the columns and datatype of the database and extend your model with MerlinObjectBase.
 
