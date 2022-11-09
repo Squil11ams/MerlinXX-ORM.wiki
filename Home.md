@@ -1,43 +1,52 @@
-# How to use
+# MerlinXX-ORM
 
-## Setting up Model
+https://github.com/Squil11ams/MerlinXX-ORM
 
-You have two options to setup your object model.
+This is a simple ORM that can auto populate data models with data from a database.
 
-### 1st Extend the [MerlinModelBase](https://github.com/Squil11ams/MerlinXX-ORM/wiki/MerlinModelBase) class to enable auto population of fields.
+See the Wiki for instructions on how to use this package.
+https://github.com/Squil11ams/MerlinXX-ORM/wiki
 
-` class MyData : MerlinModelBase
 
-{
+## Basic Setup
 
-    public int record_id { get; set; }
+There are two steps required to use this ORM.
 
-    public string record_name { get; set; }
+Step 1 - Model 
 
-    public MyCustomEnum record_enum { get; set; }
+In your model setup your fields to match the columns and datatype of the database and extend your model with MerlinObjectBase.
 
-} `
-
-If the fields have the same name as the corresponding database column then thats all you need.
-
-See the MerlinModelBase page for more options including the available attributes.
-
-### 2nd option would be to implement the IMerlinModel interface 
-
-`class MyData : IMerlinObject
+```C#
+class MyModel : MerlinObjectBase
 
 {
+        public int col_id { get; set; }
+        public string col_name { get; set; }
+        
+        [AutoPopSettings("col_status")]
+        public string status { get; set; }
 
-    public int record_id { get; set; }
+        [Exclude]
+        public string NotInDB { get; set; }
 
-    public string record_name { get; set; }
+        [MerlinObject]
+        public MyModel SomeOtherModel { get; set; }
+}
+```
+Step 2 - Query the Database
 
-    public MyCustomEnum record_enum { get; set; }
-
-    public void SetDataObject(IDataReader data, int Flag, string Prefix="")
+```C#
+class MyDbClass
+{
+    public static List<MyModel> GetMyModel(string status)
     {
-        this.record_id = (int)data["field_1"];
-        this.record_name = (string)data["field_2"];
-        this.record_enum = (string)data["field_3"];
+        QueryEngine.SetConfig("MySQL_Connection_String");
+
+        var query = new GenericQuery("SELECT * FROM mytable WHERE col_status = @myParam");
+
+        query.AddParameter("@myParam", status);
+
+        return QueryEngine.MerlinObject.GetList<MyModel>(query);
     }
-}`
+}
+```
