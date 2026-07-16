@@ -1,5 +1,13 @@
 # Merlin vs Dapper Benchmark Results
 
+## High Level Summary
+Dapper is around 20% to 30% faster than Merlin, which is to be expected given the amount of resources went into making Dapper.
+
+Our point we are making is with only marginal performance hit you can use a much simpler api, and bonus the models made for Merlin can also be used for Dapper. Our benchmark uses the exact same model and exact same query. 
+
+The results are below.
+
+
 ## Test Environment
 
 - Runtime: .NET 10.0.10
