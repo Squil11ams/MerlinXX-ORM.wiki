@@ -12,9 +12,9 @@
 
 ---
 
-# Flat Object Mapping (Single Model with 11x Properties Mix of String, Int, and DateTime)
+# Flat Object Mapping 
 
-**Scenario:** 100,000 User records with no nested objects
+**Scenario:** 100,000 User (11x Properties) records with no nested objects
 
 | Metric | Dapper | Merlin | Difference |
 |---|---:|---:|---:|
@@ -37,9 +37,9 @@ Merlin introduced approximately:
 
 ---
 
-# Nested Object Mapping (Same Model as above with Nested Client - 11 properties)
+# Nested Object Mapping
 
-**Scenario:** 100,000 User records with one nested Client object
+**Scenario:** 100,000 User (11 properties) records with one nested Client object (11 Properties)
 
 Object structure:
 | Metric | Dapper | Merlin | Difference |
